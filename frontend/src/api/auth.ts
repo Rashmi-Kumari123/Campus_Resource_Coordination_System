@@ -25,6 +25,14 @@ export const authApi = {
       localStorage.removeItem('refreshToken');
     }
   },
+
+  changePassword: async (currentPassword: string, newPassword: string): Promise<{ message: string }> => {
+    const { data } = await apiClient.post<{ message: string }>('/auth/change-password', {
+      currentPassword,
+      newPassword,
+    });
+    return data;
+  },
 };
 
 export { getApiErrorMessage };

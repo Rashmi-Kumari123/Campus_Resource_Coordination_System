@@ -14,6 +14,7 @@ import { CreateBooking } from './pages/CreateBooking';
 import { PendingBookings } from './pages/PendingBookings';
 import { ManageResources } from './pages/ManageResources';
 import { Users } from './pages/Users';
+import { Profile } from './pages/Profile';
 function HomeRedirect() {
   const { isAuthenticated } = useAuth();
   return isAuthenticated ? <Navigate to="/dashboard" replace /> : <Landing />;
@@ -78,6 +79,7 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+        <Route path="profile" element={<Profile />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

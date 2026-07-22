@@ -31,6 +31,7 @@ public class NotificationEventPublisher {
     public static final String TEMPLATE_BOOKING_CONFIRMED = "BOOKING_CONFIRMED";
     public static final String TEMPLATE_BOOKING_CANCELLED = "BOOKING_CANCELLED";
     public static final String TEMPLATE_PASSWORD_RESET = "PASSWORD_RESET";
+    public static final String TEMPLATE_PASSWORD_CHANGED = "PASSWORD_CHANGED";
     public static final String TEMPLATE_RESOURCE_AVAILABLE = "RESOURCE_AVAILABLE";
 
     private final KafkaEventProducer kafkaEventProducer;
@@ -133,6 +134,20 @@ public class NotificationEventPublisher {
         if (userId != null) meta.put("userId", userId);
         if (resetTokenOrLink != null) meta.put("resetLink", resetTokenOrLink);
         publish(TEMPLATE_PASSWORD_RESET, toEmail, contactName, userId, meta);
+    }
+
+    /**
+     * Publish password-changed confirmation (after a successful change-password).
+     */
+    public void publishPasswordChanged(String toEmail, String contactName, String userId) {
+        if (toEmail == null || toEmail.isBlank()) {
+            log.warn("Cannot publish password-changed: no email");
+            return;
+        }
+        Map<String, String> meta = new HashMap<>();
+        if (userId != null) meta.put("userId", userId);
+        meta.put("email", toEmail);
+        publish(TEMPLATE_PASSWORD_CHANGED, toEmail, contactName != null ? contactName : "Valued User", userId, meta);
     }
 
     /**

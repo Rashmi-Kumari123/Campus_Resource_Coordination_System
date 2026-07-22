@@ -51,4 +51,25 @@ public class UserServiceClient {
             log.error("Failed to create user profile in user-service for userId: {}. Signup succeeded but profile was not created.", userId, e);
         }
     }
+
+    /**
+     * Fetch the user's display name from user-service. Returns null if the profile
+     * is missing, has no name, or user-service is unreachable (caller should fall back).
+     */
+    public String getUserName(String userId) {
+        if (userId == null || userId.isBlank()) {
+            return null;
+        }
+        try {
+            String url = userServiceUrl + "/users/" + userId;
+            ResponseEntity<UserProfileNameDTO> response = restTemplate.getForEntity(url, UserProfileNameDTO.class);
+            if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
+                String name = response.getBody().getName();
+                return (name != null && !name.isBlank()) ? name : null;
+            }
+        } catch (Exception e) {
+            log.warn("Could not fetch user name from user-service for userId: {} ({})", userId, e.getMessage());
+        }
+        return null;
+    }
 }

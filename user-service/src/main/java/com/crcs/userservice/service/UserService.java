@@ -67,9 +67,15 @@ public class UserService {
 
         if (StringUtils.isNotBlank(request.getName())) profile.setName(request.getName());
         if (StringUtils.isNotBlank(request.getEmail())) profile.setEmail(request.getEmail());
-        if (StringUtils.isNotBlank(request.getBio())) profile.setBio(request.getBio());
-        if (StringUtils.isNotBlank(request.getProfilePicture())) profile.setProfilePicture(request.getProfilePicture());
-        if (StringUtils.isNotBlank(request.getPhoneNumber())) profile.setPhoneNumber(request.getPhoneNumber());
+        if (request.getBio() != null) {
+            profile.setBio(StringUtils.isBlank(request.getBio()) ? null : request.getBio());
+        }
+        if (request.getProfilePicture() != null) {
+            profile.setProfilePicture(StringUtils.isBlank(request.getProfilePicture()) ? null : request.getProfilePicture());
+        }
+        if (request.getPhoneNumber() != null) {
+            profile.setPhoneNumber(StringUtils.isBlank(request.getPhoneNumber()) ? null : request.getPhoneNumber());
+        }
 
         profile = userProfileRepository.save(profile);
         logger.info("User profile updated for userId: {}", userId);

@@ -16,6 +16,7 @@ interface AuthContextValue extends AuthState {
   logout: () => Promise<void>;
   clearError: () => void;
   hasRole: (...roles: UserRole[]) => boolean;
+  updateUser: (partial: Partial<UserInfo>) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -128,6 +129,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [state.user]
   );
 
+  const updateUser = useCallback((partial: Partial<UserInfo>) => {
+    setState((s) => {
+      if (!s.user) return s;
+      const next = { ...s.user, ...partial };
+      localStorage.setItem(userKey, JSON.stringify(next));
+      return { ...s, user: next };
+    });
+  }, []);
+
   const value: AuthContextValue = {
     ...state,
     login,
@@ -135,6 +145,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     logout,
     clearError,
     hasRole,
+    updateUser,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

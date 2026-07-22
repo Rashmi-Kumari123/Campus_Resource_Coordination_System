@@ -45,8 +45,10 @@ export function Signup() {
     <div className="auth-page">
       <div className="auth-card">
         <div className="auth-brand">
-          <span className="auth-brand-icon">◉</span>
-          <h1>CRCS</h1>
+          <span className="auth-brand-icon">C</span>
+          <h1>
+            Campus<span className="auth-brand-accent">RCS</span>
+          </h1>
           <p>Campus Resource Coordination System</p>
         </div>
         <h2>Create account</h2>

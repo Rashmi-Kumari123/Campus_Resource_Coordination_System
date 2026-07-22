@@ -184,6 +184,51 @@ public class AuthService {
         return true;
     }
 
+    /**
+     * Change password for the authenticated user. Invalidates all refresh tokens
+     * and sends a confirmation email to the user's real inbox.
+     *
+     * @return empty if user not found; false if current password is wrong; true on success
+     */
+    @Transactional
+    public Optional<Boolean> changePassword(String userId, ChangePasswordRequestDTO request) {
+        Optional<User> userOpt = userRepository.findById(userId);
+        if (userOpt.isEmpty()) {
+            return Optional.empty();
+        }
+
+        User user = userOpt.get();
+        if (!passwordEncoder.matches(request.getCurrentPassword(), user.getPassword())) {
+            return Optional.of(false);
+        }
+
+        if (request.getNewPassword().equals(user.getEmail())) {
+            throw new IllegalArgumentException("Password cannot be the same as email address");
+        }
+
+        if (passwordEncoder.matches(request.getNewPassword(), user.getPassword())) {
+            throw new IllegalArgumentException("New password must be different from the current password");
+        }
+
+        user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+        userRepository.save(user);
+
+        // Force re-login on other devices
+        refreshTokenRepository.deleteByUserId(userId);
+
+        try {
+            String contactName = userServiceClient.getUserName(user.getId());
+            if (contactName == null || contactName.isBlank()) {
+                contactName = "Valued User";
+            }
+            notificationEventPublisher.publishPasswordChanged(user.getEmail(), contactName, user.getId());
+        } catch (Exception e) {
+            log.error("Failed to send password-changed email for user: {}", user.getEmail(), e);
+        }
+
+        return Optional.of(true);
+    }
+
     private void saveRefreshToken(String userId, String token) {
         RefreshToken refreshToken = new RefreshToken();
         refreshToken.setUserId(userId);

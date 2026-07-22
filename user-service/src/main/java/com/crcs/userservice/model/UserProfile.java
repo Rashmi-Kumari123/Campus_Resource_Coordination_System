@@ -28,7 +28,7 @@ public class UserProfile {
     @Column(length = 50)
     private String role;
 
-    @Column(name = "profile_picture", length = 500)
+    @Column(name = "profile_picture", columnDefinition = "TEXT")
     private String profilePicture;
 
     @Column(length = 1000)

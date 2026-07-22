@@ -109,4 +109,41 @@ public class AuthController {
         ? ResponseEntity.ok().build()
         : ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
   }
+
+  @Operation(summary = "Change password", description = "Change password for the authenticated user and email a confirmation")
+  @PostMapping("/change-password")
+  public ResponseEntity<?> changePassword(
+      @RequestHeader("Authorization") String authHeader,
+      @Valid @RequestBody ChangePasswordRequestDTO request) {
+    if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+      return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+          .body(new ApiResponseDTO("Missing or invalid authorization header"));
+    }
+
+    String token = authHeader.substring(7);
+    try {
+      String userId = jwtUtil.extractUserId(token);
+      if (userId == null) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+            .body(new ApiResponseDTO("Invalid token"));
+      }
+
+      Optional<Boolean> result = authService.changePassword(userId, request);
+      if (result.isEmpty()) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+            .body(new ApiResponseDTO("User not found"));
+      }
+      if (Boolean.FALSE.equals(result.get())) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+            .body(new ApiResponseDTO("Current password is incorrect"));
+      }
+      return ResponseEntity.ok(new ApiResponseDTO("Password updated successfully. A confirmation email has been sent."));
+    } catch (IllegalArgumentException e) {
+      return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+          .body(new ApiResponseDTO(e.getMessage()));
+    } catch (Exception e) {
+      return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+          .body(new ApiResponseDTO("Invalid token"));
+    }
+  }
 }

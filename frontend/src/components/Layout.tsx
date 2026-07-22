@@ -26,8 +26,10 @@ export function Layout() {
     <div className="layout">
       <header className="layout-header">
         <Link to="/dashboard" className="layout-brand">
-          <span className="layout-brand-icon">◉</span>
-          CRCS
+          <span className="layout-brand-icon">C</span>
+          <span className="layout-brand-name">
+            Campus<span className="layout-brand-accent">RCS</span>
+          </span>
         </Link>
         <nav className="layout-nav">
           <NavLink to="/dashboard" className={({ isActive }) => (isActive ? 'active' : '')}>
@@ -56,8 +58,15 @@ export function Layout() {
           )}
         </nav>
         <div className="layout-user">
-          <span className="layout-role">{user?.role}</span>
-          <span className="layout-email">{user?.email}</span>
+          <Link to="/profile" className="layout-profile-link" title="My profile">
+            <span className="layout-avatar" aria-hidden>
+              {(user?.name || user?.email || 'U').charAt(0).toUpperCase()}
+            </span>
+            <span className="layout-profile-text">
+              <span className="layout-profile-name">{user?.name || 'My profile'}</span>
+              <span className="layout-role">{user?.role}</span>
+            </span>
+          </Link>
           <button type="button" className="layout-logout" onClick={handleLogout}>
             Logout
           </button>
