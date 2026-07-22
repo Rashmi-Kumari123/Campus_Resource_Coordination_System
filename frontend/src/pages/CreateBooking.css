@@ -1,0 +1,326 @@
+.create-booking-page {
+  width: 100%;
+  max-width: 640px;
+}
+
+.create-booking-back {
+  color: var(--primary-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.create-booking-back:hover {
+  color: var(--primary);
+}
+
+.create-booking-card {
+  padding: 1.5rem;
+}
+
+/* —— Resource picker —— */
+.resource-picker {
+  position: relative;
+}
+
+.resource-picker-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.resource-picker-trigger:hover,
+.resource-picker-trigger.open {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+.resource-picker-placeholder {
+  color: #9aa7b2;
+  font-size: 0.95rem;
+}
+
+.resource-picker-selected {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.resource-picker-selected-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  min-width: 0;
+}
+
+.resource-picker-selected-text strong {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.resource-picker-selected-text span {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.resource-picker-chevron {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  transition: transform 0.2s;
+}
+
+.resource-picker-trigger.open .resource-picker-chevron {
+  transform: rotate(180deg);
+}
+
+.resource-type-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  font-size: 1.05rem;
+}
+
+.resource-picker-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: picker-in 0.15s ease-out;
+}
+
+@keyframes picker-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.resource-picker-search {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.resource-picker-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.resource-picker-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.resource-chip {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.resource-chip:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.resource-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.resource-picker-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.resource-picker-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.65rem 0.7rem;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.resource-picker-item:hover {
+  background: var(--bg-hover);
+}
+
+.resource-picker-item.selected {
+  background: var(--accent-muted);
+}
+
+.resource-picker-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.resource-picker-item-body strong {
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.resource-picker-item-body > span {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.resource-capacity {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem !important;
+  color: var(--text-secondary) !important;
+}
+
+.resource-check {
+  color: var(--primary-dark);
+  font-size: 1rem;
+}
+
+.resource-picker-empty {
+  padding: 1.25rem 0.85rem;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.resource-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.resource-summary svg {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: var(--primary);
+}
+
+.resource-summary strong {
+  color: var(--text);
+}
+
+.resource-summary .badge {
+  vertical-align: middle;
+}
+
+/* —— Times —— */
+.create-booking-times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 560px) {
+  .create-booking-times {
+    grid-template-columns: 1fr;
+  }
+
+  .resource-picker-item {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .resource-picker-item .badge {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .resource-check {
+    display: none;
+  }
+}
+
+.create-booking-field-error {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  color: var(--danger);
+}
+
+/* —— Actions —— */
+.create-booking-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 0.25rem;
+}
+
+.create-booking-cancel {
+  color: var(--primary-dark);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 0.45rem 0.25rem;
+}
+
+.create-booking-cancel:hover {
+  color: var(--primary);
+}

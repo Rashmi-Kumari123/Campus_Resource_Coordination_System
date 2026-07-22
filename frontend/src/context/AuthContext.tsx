@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { authApi, getApiErrorMessage } from '../api/auth';
+import { usersApi } from '../api/users';
 import type { UserInfo, UserRole } from '../types';
 
 interface AuthState {
@@ -48,6 +49,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
+  const updateUser = useCallback((partial: Partial<UserInfo>) => {
+    setState((s) => {
+      if (!s.user) return s;
+      const next = { ...s.user, ...partial };
+      localStorage.setItem(userKey, JSON.stringify(next));
+      return { ...s, user: next };
+    });
+  }, []);
+
   const loadStoredUser = useCallback(() => {
     const stored = localStorage.getItem(userKey);
     if (stored) {
@@ -69,6 +79,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setState((s) => ({ ...s, isLoading: false }));
     }
   }, [loadStoredUser]);
+
+  // Keep navbar/dashboard name in sync with profile (auth API often returns name: null)
+  useEffect(() => {
+    const userId = state.user?.userId;
+    if (!state.isAuthenticated || !userId) return;
+
+    let cancelled = false;
+    usersApi
+      .getProfile(userId)
+      .then((profile) => {
+        if (cancelled || !profile.name) return;
+        updateUser({ name: profile.name });
+      })
+      .catch(() => {
+        /* profile may not exist yet */
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [state.isAuthenticated, state.user?.userId, updateUser]);
 
   const login = useCallback(
     async (email: string, password: string) => {
@@ -93,7 +124,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setState((s) => ({ ...s, isLoading: true, error: null }));
       try {
         const res = await authApi.signup({ email, password, name, role });
-        persistAuth(res.token, res.refreshToken, res.user);
+        persistAuth(res.token, res.refreshToken, {
+          ...res.user,
+          name: name || res.user.name,
+        });
       } catch (err) {
         setState((s) => ({
           ...s,
@@ -128,15 +162,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     },
     [state.user]
   );
-
-  const updateUser = useCallback((partial: Partial<UserInfo>) => {
-    setState((s) => {
-      if (!s.user) return s;
-      const next = { ...s.user, ...partial };
-      localStorage.setItem(userKey, JSON.stringify(next));
-      return { ...s, user: next };
-    });
-  }, []);
 
   const value: AuthContextValue = {
     ...state,

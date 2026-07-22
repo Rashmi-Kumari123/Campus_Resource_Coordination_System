@@ -30,7 +30,7 @@ export function Dashboard() {
     <div className="dashboard-page">
       <div className="page-header">
         <h1>Dashboard</h1>
-        <p>Welcome back, {user?.name || user?.email}. Role: {user?.role}</p>
+        <p>Welcome back, {user?.name?.trim() || user?.email}. Role: {user?.role}</p>
       </div>
 
       {error && (

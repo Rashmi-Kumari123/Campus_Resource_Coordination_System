@@ -102,6 +102,10 @@
   font-weight: 600;
   font-size: 0.92rem;
   border-radius: 999px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
   transition: color 0.2s, background 0.2s;
 }
 
@@ -118,6 +122,9 @@
   font-weight: 600;
   font-size: 0.92rem;
   border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
   box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
   transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
 }
@@ -226,6 +233,9 @@
   font-weight: 600;
   font-size: 1rem;
   border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
   box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
   transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
 }
@@ -248,6 +258,8 @@
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;
+  cursor: pointer;
+  font-family: inherit;
   transition: background 0.2s, border-color 0.2s;
 }
 
@@ -256,8 +268,6 @@
   color: var(--text);
   border-color: #d3dcd9;
 }
-
-/* Availability board — product surface, not a marketing collage */
 .landing-board {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -266,7 +276,6 @@
   box-shadow: var(--shadow-lg);
   animation: landing-board-in 0.55s ease-out both;
 }
-
 @keyframes landing-board-in {
   from {
     opacity: 0;
@@ -277,7 +286,6 @@
     transform: translateY(0);
   }
 }
-
 .landing-board-head {
   display: flex;
   align-items: flex-start;
@@ -584,6 +592,11 @@
   text-decoration: none;
   position: relative;
   z-index: 1;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .landing-role-link:hover {
@@ -603,11 +616,6 @@
   max-width: 1120px;
   margin: 0 auto;
   padding: 1.5rem 1.5rem 2.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
   border-top: 1px solid var(--border);
   color: var(--text-secondary);
   font-size: 0.88rem;
@@ -619,21 +627,6 @@
 
 .landing-footer strong {
   color: var(--text);
-}
-
-.landing-footer-links {
-  display: flex;
-  gap: 1.25rem;
-}
-
-.landing-footer-links a {
-  color: var(--text-secondary);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.landing-footer-links a:hover {
-  color: var(--primary);
 }
 
 @media (max-width: 600px) {

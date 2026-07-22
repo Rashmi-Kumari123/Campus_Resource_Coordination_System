@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import { FiArrowRight, FiBell, FiCalendar, FiCheckCircle, FiClock } from 'react-icons/fi';
+import { AuthModal } from '../components/AuthModal';
 import './Landing.css';
 
 /** Illustrative board — shows product shape without requiring a public API. */
@@ -16,38 +17,44 @@ const STATUS_LABEL: Record<(typeof SNAPSHOT)[number]['status'], string> = {
   maintenance: 'Maintenance',
 };
 
+type AuthMode = 'login' | 'signup';
+
 export function Landing() {
+  const [authMode, setAuthMode] = useState<AuthMode | null>(null);
+
   const freeCount = SNAPSHOT.filter((r) => r.status === 'available').length;
   const busyCount = SNAPSHOT.filter((r) => r.status === 'booked').length;
   const downCount = SNAPSHOT.filter((r) => r.status === 'maintenance').length;
+
+  const openAuth = (mode: AuthMode) => setAuthMode(mode);
+  const closeAuth = () => setAuthMode(null);
 
   return (
     <div className="landing">
       <header className="landing-header">
         <div className="landing-header-inner">
-          <Link to="/" className="landing-brand">
+          <a href="/" className="landing-brand">
             <span className="landing-brand-icon">C</span>
             <span>
               Campus<span className="landing-brand-accent">RCS</span>
             </span>
-          </Link>
+          </a>
           <nav className="landing-nav-links" aria-label="Page">
             <a href="#why">Why CampusRCS</a>
             <a href="#roles">For campus</a>
           </nav>
           <nav className="landing-nav">
-            <Link to="/login" className="landing-link">
+            <button type="button" className="landing-link" onClick={() => openAuth('login')}>
               Login
-            </Link>
-            <Link to="/signup" className="landing-cta-link">
+            </button>
+            <button type="button" className="landing-cta-link" onClick={() => openAuth('signup')}>
               Sign up
-            </Link>
+            </button>
           </nav>
         </div>
       </header>
 
       <main>
-        {/* Hero: one composition — brand story + live product surface */}
         <section className="landing-hero">
           <div className="landing-hero-inner">
             <div className="landing-hero-copy">
@@ -59,15 +66,16 @@ export function Landing() {
                 Know what&apos;s <span className="landing-title-accent">actually free</span> before you book.
               </h1>
               <p className="landing-tagline">
-                One place to browse campus resources, request a slot, and get email updates when staff confirm or cancel.
+                One place to browse campus resources, request a slot, and get email updates when staff confirm or
+                cancel.
               </p>
               <div className="landing-cta-row">
-                <Link to="/signup" className="landing-btn">
+                <button type="button" className="landing-btn" onClick={() => openAuth('signup')}>
                   Create account <FiArrowRight aria-hidden />
-                </Link>
-                <Link to="/login" className="landing-btn-ghost">
+                </button>
+                <button type="button" className="landing-btn-ghost" onClick={() => openAuth('login')}>
                   I already have an account
-                </Link>
+                </button>
               </div>
             </div>
 
@@ -105,7 +113,6 @@ export function Landing() {
           </div>
         </section>
 
-        {/* Pain → clarity (below fold) */}
         <section className="landing-pains" id="why" aria-labelledby="pains-heading">
           <p className="landing-section-kicker" id="pains-heading">
             Why teams switch
@@ -129,7 +136,6 @@ export function Landing() {
           </div>
         </section>
 
-        {/* Dual audience */}
         <section className="landing-roles" id="roles" aria-labelledby="roles-heading">
           <p className="landing-section-kicker" id="roles-heading">
             Built for campus roles
@@ -149,9 +155,9 @@ export function Landing() {
                   <FiCheckCircle aria-hidden /> Email when bookings change
                 </li>
               </ul>
-              <Link to="/signup" className="landing-role-link">
+              <button type="button" className="landing-role-link" onClick={() => openAuth('signup')}>
                 Start booking <FiArrowRight aria-hidden />
-              </Link>
+              </button>
             </article>
             <article className="landing-role landing-role-staff">
               <p className="landing-role-label">For managers &amp; admins</p>
@@ -167,9 +173,9 @@ export function Landing() {
                   <FiCheckCircle aria-hidden /> Keep campus status accurate
                 </li>
               </ul>
-              <Link to="/signup" className="landing-role-link">
+              <button type="button" className="landing-role-link" onClick={() => openAuth('signup')}>
                 Open staff path <FiArrowRight aria-hidden />
-              </Link>
+              </button>
             </article>
           </div>
         </section>
@@ -178,9 +184,12 @@ export function Landing() {
           <p>
             <strong>CampusRCS</strong> — Campus Resource Coordination System
           </p>
-         
         </footer>
       </main>
+
+      {authMode && (
+        <AuthModal mode={authMode} onClose={closeAuth} onSwitch={setAuthMode} />
+      )}
     </div>
   );
 }
